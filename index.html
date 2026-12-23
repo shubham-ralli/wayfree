@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wayfree: Arrow Puzzle — Tap the arrow. Free the way.</title>
+  <meta name="description" content="Wayfree is a calm, offline arrow puzzle for Android. Tap long, bent arrows in the right order and clear the board. Endless levels, no timer, no account.">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta property="og:title" content="Wayfree: Arrow Puzzle">
+  <meta property="og:description" content="Tap the arrow. Free the way. A calm, offline arrow puzzle for Android.">
+  <meta property="og:image" content="assets/img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/site.css" rel="stylesheet">
+</head>
+<body>
+
+  <header class="site-nav sticky-top">
+    <nav class="navbar navbar-expand-md">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="Wayfree home">
+          <img src="assets/img/logo-180.png" alt="" width="36" height="36">
+          Wayfree
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Open menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto align-items-md-center gap-md-1 py-3 py-md-0">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="privacy.html">Privacy</a></li>
+            <li class="nav-item ms-md-2 mt-2 mt-md-0"><a class="btn btn-primary btn-sm" href="#get">Get the app</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero: copy on the left, a real playable board on the right -->
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <p class="kicker">A calm puzzle game for Android</p>
+            <h1>Tap the arrow.<br><span class="way">Free the way.</span></h1>
+            <p class="lead">
+              The board is packed with long, bent arrows. Each one can only leave the way it points, and only
+              if nothing is in front of it. Find the right order and clear the board.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.shubham.wayfree">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                Get it on Google Play
+              </a>
+              <a class="btn btn-quiet" href="#how">How to play</a>
+            </div>
+            <p class="hero-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              Coming soon to Google Play. Free, offline, no account.
+            </p>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-stage">
+              <div class="board-card">
+                <div class="board-top">
+                  <span class="board-title">Try it here</span>
+                  <span class="board-hearts" id="demo-hearts" aria-label="3 hearts left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+                  <span class="board-count num">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                    <span id="demo-count">9</span>
+                  </span>
+                </div>
+                <div class="board-frame" id="demo-board"></div>
+                <div class="board-status" id="demo-status" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facts -->
+    <section class="facts">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-6 col-md-3"><div class="fact"><span class="fact-num num">38</span><span class="fact-label">board shapes, from a heart to a rocket</span></div></div>
+          <div class="col-6 col-md-3"><div class="fact"><span class="fact-num num">18</span><span class="fact-label">levels in every chapter, with a chest at the end</span></div></div>
+          <div class="col-6 col-md-3"><div class="fact"><span class="fact-num num">1</span><span class="fact-label">new Daily Challenge board every day</span></div></div>
+          <div class="col-6 col-md-3"><div class="fact"><span class="fact-num num">0</span><span class="fact-label">timers, sign-ups or internet needed</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to play -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <h2>How to play</h2>
+          <p class="mb-0">You can learn it in a few seconds. Getting good at it takes a little longer.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="step-card">
+              <svg class="step-art" viewBox="0 0 192 96" aria-hidden="true">
+                <g fill="#c9d3df"><circle cx="24" cy="24" r="3"/><circle cx="72" cy="24" r="3"/><circle cx="120" cy="24" r="3"/><circle cx="168" cy="24" r="3"/><circle cx="168" cy="72" r="3"/></g>
+                <path d="M24 72 L24 72 M24 72 H96" stroke="#3b5bdb" stroke-width="16" stroke-linecap="round" fill="none"/>
+                <path d="M24 72 V40" stroke="#3b5bdb" stroke-width="16" stroke-linecap="round" fill="none"/>
+                <polygon points="128,72 100,56 100,88" fill="#3b5bdb" stroke="#3b5bdb" stroke-width="5" stroke-linejoin="round"/>
+                <circle cx="112" cy="72" r="26" fill="none" stroke="#1b6ec2" stroke-width="2" stroke-dasharray="4 5"/>
+              </svg>
+              <div class="step-num">01</div>
+              <h3>Look where it points</h3>
+              <p>Every arrow ends in a head that points up, down, left or right. That is the only way it can leave.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="step-card">
+              <svg class="step-art" viewBox="0 0 192 96" aria-hidden="true">
+                <g fill="#c9d3df"><circle cx="24" cy="48" r="3"/><circle cx="72" cy="48" r="3"/></g>
+                <g stroke="#9fb3c8" stroke-width="3" stroke-linecap="round"><line x1="40" y1="34" x2="64" y2="34"/><line x1="28" y1="48" x2="60" y2="48"/><line x1="40" y1="62" x2="64" y2="62"/></g>
+                <path d="M88 48 H140" stroke="#248af5" stroke-width="16" stroke-linecap="round" fill="none"/>
+                <polygon points="172,48 144,32 144,64" fill="#248af5" stroke="#248af5" stroke-width="5" stroke-linejoin="round"/>
+              </svg>
+              <div class="step-num">02</div>
+              <h3>Tap a free arrow</h3>
+              <p>If its path is clear, it slides off the board like a little train. If something is in the way, it shakes and you lose a heart.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="step-card">
+              <svg class="step-art" viewBox="0 0 192 96" aria-hidden="true">
+                <g fill="#c9d3df"><circle cx="24" cy="24" r="3"/><circle cx="60" cy="24" r="3"/><circle cx="96" cy="24" r="3"/><circle cx="24" cy="48" r="3"/><circle cx="60" cy="48" r="3"/><circle cx="96" cy="48" r="3"/><circle cx="24" cy="72" r="3"/><circle cx="60" cy="72" r="3"/><circle cx="96" cy="72" r="3"/></g>
+                <circle cx="148" cy="48" r="26" fill="#e3effc"/>
+                <path d="M136 49 l8 8 l16 -17" stroke="#1b6ec2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+              <div class="step-num">03</div>
+              <h3>Clear the board</h3>
+              <p>Each arrow you free opens a path for the others. Clear them all before your 3 hearts run out.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inside the game: tabs with real screens -->
+    <section class="section section-wash" id="inside">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6 order-2 order-lg-1">
+            <div class="section-head mb-4">
+              <h2>Inside the game</h2>
+              <p class="mb-0">Real screens from the app. Pick one to see it.</p>
+            </div>
+            <div class="showcase-list" role="tablist" aria-label="App screens">
+              <button class="show-item active" type="button" role="tab" aria-selected="true" data-src="assets/img/screen-boss.webp" data-alt="Level 60, a Boss level with 157 arrows filling the board">
+                <span class="show-title">Endless boards, always solvable</span>
+                <span class="show-text">New levels forever, each with its own design and each checked so it can be cleared. Every 10th level from 20 on is a bigger Boss board.</span>
+              </button>
+              <button class="show-item" type="button" role="tab" aria-selected="false" data-src="assets/img/screen-shape.webp" data-alt="Level 63, a board shaped like a turtle">
+                <span class="show-title">Boards in picture shapes</span>
+                <span class="show-text">A heart, a star, a turtle, a crown. Open a level again and the arrows point new ways: same shape, new puzzle.</span>
+              </button>
+              <button class="show-item" type="button" role="tab" aria-selected="false" data-src="assets/img/screen-win.webp" data-alt="Level complete card with three stars and three hearts left">
+                <span class="show-title">Three stars for a clean clear</span>
+                <span class="show-text">No mistakes gives 3 stars, one gives 2, two give 1. Replay any level for a better score.</span>
+              </button>
+              <button class="show-item" type="button" role="tab" aria-selected="false" data-src="assets/img/screen-levels.webp" data-alt="Levels screen showing chapter 4 with stars on finished levels">
+                <span class="show-title">Chapters and chests</span>
+                <span class="show-text">Finish a chapter of 18 levels to open its chest for bonus hints. Collect stars to open the next chapter.</span>
+              </button>
+              <button class="show-item" type="button" role="tab" aria-selected="false" data-src="assets/img/screen-daily.webp" data-alt="Daily Challenge board shaped like a circle">
+                <span class="show-title">A new board every day</span>
+                <span class="show-text">The Daily Challenge grows your streak. A gentle reminder is there if you want it, and easy to turn off.</span>
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2">
+            <div class="phone-stage">
+              <div class="phone">
+                <img id="show-img" src="assets/img/screen-boss.webp" width="540" height="1110" alt="Level 60, a Boss level with 157 arrows filling the board">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comfort -->
+    <section class="section">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <div class="section-head mb-0">
+              <h2>Easy on the eyes, easy on the hands</h2>
+              <p class="mb-0">Wayfree is made for quiet minutes, whether you are nine or ninety.</p>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <dl class="comfort row mb-0">
+              <div class="col-sm-6">
+                <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>Big arrows</dt>
+                <dd>Thick lines and large tap areas, so you hit the arrow you meant.</dd>
+              </div>
+              <div class="col-sm-6">
+                <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>Pinch to zoom</dt>
+                <dd>On the biggest boards, spread two fingers to look closer.</dd>
+              </div>
+              <div class="col-sm-6">
+                <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>A short tutorial</dt>
+                <dd>The first level shows you where to tap, one step at a time.</dd>
+              </div>
+              <div class="col-sm-6">
+                <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>Your sound, your call</dt>
+                <dd>Sound and vibration each have their own switch in Settings.</dd>
+              </div>
+              <div class="col-sm-6">
+                <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></svg>Works offline</dt>
+                <dd>On a train, on a plane, anywhere. The game never needs the internet.</dd>
+              </div>
+              <div class="col-sm-6">
+                <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>No account</dt>
+                <dd>No sign-up and no login. Your progress stays on your phone.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-wash" id="faq">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <div class="section-head mb-0">
+              <h2>Questions</h2>
+              <p class="mb-0">Something else on your mind? See the <a href="about.html#contact">contact details</a>.</p>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div class="accordion faq" id="faqList">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q1" aria-expanded="false" aria-controls="q1">Is Wayfree free?</button>
+                </h3>
+                <div id="q1" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                  <div class="accordion-body">Yes, Wayfree is free to download and play.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2" aria-expanded="false" aria-controls="q2">Do I need the internet to play?</button>
+                </h3>
+                <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                  <div class="accordion-body">No. Every level, including the Daily Challenge, works fully offline.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3" aria-expanded="false" aria-controls="q3">Where is my progress saved?</button>
+                </h3>
+                <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                  <div class="accordion-body">On your phone only. If you uninstall the app or use Reset progress in Settings, your levels and stars start again from the beginning.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4" aria-expanded="false" aria-controls="q4">Can every level really be solved?</button>
+                </h3>
+                <div id="q4" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                  <div class="accordion-body">Yes. Every board is checked before you see it, so there is always a way to clear it. If you get stuck, a hint shows you an arrow that can move.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q5" aria-expanded="false" aria-controls="q5">Is there a timer or a move limit?</button>
+                </h3>
+                <div id="q5" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                  <div class="accordion-body">Neither. Take as long as you like. Only wrong taps cost you a heart.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q6" aria-expanded="false" aria-controls="q6">Which phones does it run on?</button>
+                </h3>
+                <div id="q6" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                  <div class="accordion-body">Wayfree is made for Android phones.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get the app -->
+    <section class="section-tight" id="get">
+      <div class="container">
+        <div class="cta-band">
+          <div class="row align-items-center g-4">
+            <div class="col-md-7">
+              <h2>Ready for your first board?</h2>
+              <p class="mb-4">Wayfree is coming soon to Google Play. Free to download, and it works without the internet.</p>
+              <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.shubham.wayfree">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                Get it on Google Play
+              </a>
+            </div>
+            <div class="col-md-5 d-none d-md-block">
+              <div class="cta-phone"><img src="assets/img/screen-home.webp" width="540" height="1110" alt="" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6">
+          <a class="brand" href="index.html"><img src="assets/img/logo-180.png" alt="" width="28" height="28">Wayfree</a>
+          <p class="mb-0 mt-2 text-muted-2">Tap the arrow. Free the way.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a href="index.html" class="me-3">Home</a>
+          <a href="about.html" class="me-3">About</a>
+          <a href="privacy.html">Privacy policy</a>
+          <p class="mb-0 mt-2 text-muted-2">&copy; <span data-year>2026</span> Wayfree</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
